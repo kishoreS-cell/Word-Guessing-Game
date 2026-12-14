@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Guessing Game</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #333; max-width: 500px; margin: 40px auto; padding: 20px; }
+    main { background: white; padding: 28px 22px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.10); }
+    h2 { text-align: center; color: #2c3e50; }
+    #category { text-align: center; font-weight: 700; margin: 18px 0; }
+    #word { font-size: 32px; letter-spacing: 8px; text-align: center; margin: 25px 0; font-weight: 700; color: #34495e; overflow-wrap: anywhere; }
+    #controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    input[type=text] { width: 75px; font-size: 22px; text-align: center; padding: 9px; border: 2px solid #3498db; border-radius: 6px; }
+    button { background: #3498db; color: white; font-size: 16px; padding: 10px 16px; border: 0; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #2980b9; }
+    button:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
+    #wrongLine { text-align: center; margin-top: 16px; }
+    #wrongCount { color: #d93025; font-weight: 700; }
+    #message { text-align: center; font-size: 18px; font-weight: 700; margin-top: 22px; min-height: 28px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h2>Word Guessing Game</h2>
+    <div id="category"></div>
+    <div id="word"></div>
+    <div id="controls">
+      <input type="text" id="guessInput" maxlength="1" placeholder="A-Z" aria-label="Enter a letter">
+      <button id="guessBtn" onclick="guess()">Guess</button>
+      <button onclick="initGame()">🔄 Restart</button>
+    </div>
+    <div id="wrongLine">Wrong guesses: <span id="wrongCount">0</span> / 6</div>
+    <div id="message" role="status"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
